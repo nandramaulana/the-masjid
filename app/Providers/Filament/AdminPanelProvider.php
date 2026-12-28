@@ -2,6 +2,7 @@
 
 namespace App\Providers\Filament;
 
+use App\Models\Masjid;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -28,6 +29,8 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
+            ->tenant(Masjid::class, slugAttribute: 'slug')
+             ->tenantDomain('{tenant:slug}.the-masjid.test')
             ->colors([
                 'primary' => Color::Amber,
             ])
